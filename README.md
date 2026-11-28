@@ -2,6 +2,8 @@
 
 AI-powered civic issue detection, automatic department routing, and public accountability tracking.
 
+**Live demo: https://civic-lens-blr3.onrender.com** · **Source: https://github.com/AnshumanjoshiVITBPL/civic-lens**
+
 CIVIC LENS turns a single street photo into a routed civic complaint. A fine-tuned MobileNetV2 classifier identifies the issue, native PyTorch Grad-CAM explains the prediction, and the report is pinned to a live city map with a one-click status workflow.
 
 ## Features
@@ -106,14 +108,14 @@ Interactive docs: `/docs`.
 
 ## Docker / permanent deployment
 
-The included multi-stage `Dockerfile` builds the frontend and serves it from FastAPI on port 7860:
+The included multi-stage `Dockerfile` builds the frontend and serves it from FastAPI on the port in `$PORT` (default 7860):
 
 ```bash
 docker build -t civic-lens .
 docker run -p 7860:7860 civic-lens
 ```
 
-For a free permanent URL, create a Docker Space on Hugging Face and push this repository to it. The same image runs on Render or Railway with a Docker web service. SQLite data is stored inside the container and resets when the container is replaced; for a demo deployment that is expected.
+The live demo runs on Render's free tier as a Docker web service built from this repository. Render gives each service a permanent `*.onrender.com` URL; free instances sleep after 15 minutes without traffic and take about a minute to wake, and their local filesystem (including the SQLite file) is reset on redeploy or sleep — expected for a demo. `modal_app.py` is kept as an alternative one-command deployment (`modal deploy modal_app.py`) on Modal's serverless platform.
 
 ## Notes
 
