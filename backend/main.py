@@ -1,5 +1,6 @@
 """CIVIC LENS API: civic issue reports, AI analysis, Grad-CAM and status tracking."""
 
+import os
 import sqlite3
 from contextlib import asynccontextmanager, closing
 from datetime import datetime, timezone
@@ -15,7 +16,7 @@ from pydantic import BaseModel, Field
 from inference_engine import analyze_civic_image, engine_status
 
 BASE_DIR = Path(__file__).resolve().parent
-DB_PATH = BASE_DIR / "civiclens.db"
+DB_PATH = Path(os.environ.get("CIVICLENS_DB_PATH", str(BASE_DIR / "civiclens.db")))
 FRONTEND_DIST_CANDIDATES = (
     BASE_DIR.parent / "frontend" / "dist",
     BASE_DIR / "frontend_dist",
