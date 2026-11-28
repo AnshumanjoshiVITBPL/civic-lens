@@ -1,0 +1,254 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    @apply bg-ink-950 font-sans text-slate-100 antialiased;
+    background-image:
+      radial-gradient(1100px 520px at 12% -12%, rgba(34, 211, 238, 0.1), transparent 62%),
+      radial-gradient(900px 480px at 100% -4%, rgba(245, 158, 11, 0.06), transparent 58%),
+      linear-gradient(180deg, #05080f 0%, #060a13 50%, #05080f 100%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: rgba(34, 211, 238, 0.28);
+    color: #f8fafc;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #1e293b transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: #1e293b;
+    border-radius: 999px;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-3xl border border-white/[0.06] bg-ink-900/60 backdrop-blur-xl;
+  }
+
+  .label-mono {
+    @apply font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-slate-500;
+  }
+
+  .focus-ring {
+    @apply outline-none ring-offset-2 ring-offset-ink-950 focus-visible:ring-2 focus-visible:ring-cyan-400/70;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* ---------- Leaflet surface ---------- */
+.leaflet-container {
+  background: #0a1220;
+  font-family: inherit;
+}
+
+.leaflet-tile-pane {
+  filter: saturate(0.85) contrast(1.02) brightness(0.98);
+}
+
+.leaflet-bar {
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45) !important;
+}
+
+.leaflet-bar a,
+.leaflet-bar a:hover {
+  width: 30px !important;
+  height: 30px !important;
+  line-height: 30px !important;
+  background: #0b1220 !important;
+  color: #cbd5e1 !important;
+  border-bottom-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+.leaflet-bar a:hover {
+  background: #13203a !important;
+  color: #ffffff !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(5, 8, 15, 0.78) !important;
+  color: #64748b !important;
+  font-size: 9px !important;
+  padding: 2px 6px !important;
+  border-radius: 6px 0 0 0;
+}
+
+.leaflet-control-attribution a {
+  color: #94a3b8 !important;
+}
+
+.leaflet-container.cl-pick-mode,
+.leaflet-container.cl-pick-mode .leaflet-interactive {
+  cursor: crosshair !important;
+}
+
+.civic-marker {
+  background: transparent;
+  border: none;
+}
+
+/* ---------- Custom circular map pins ---------- */
+.cl-pin {
+  --pin: #22d3ee;
+  --ring: rgba(34, 211, 238, 0.18);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: 2px solid var(--pin);
+  background: rgba(5, 8, 15, 0.94);
+  box-shadow:
+    0 0 0 4px var(--ring),
+    0 10px 24px rgba(0, 0, 0, 0.55);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.cl-pin::before {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 9999px;
+  border: 1px solid var(--ring);
+}
+
+.cl-pin-core {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: var(--pin);
+  box-shadow: 0 0 12px var(--pin);
+}
+
+.cl-pin:hover {
+  transform: scale(1.12);
+}
+
+.cl-pin.is-selected {
+  transform: scale(1.24);
+  box-shadow:
+    0 0 0 7px var(--ring),
+    0 0 26px rgba(34, 211, 238, 0.3),
+    0 16px 30px rgba(0, 0, 0, 0.6);
+}
+
+.cl-pin-high {
+  --pin: #f87171;
+  --ring: rgba(248, 113, 113, 0.22);
+}
+
+.cl-pin-high::before {
+  animation: cl-pin-pulse 2.2s ease-out infinite;
+}
+
+.cl-pin-medium {
+  --pin: #fbbf24;
+  --ring: rgba(251, 191, 36, 0.2);
+}
+
+.cl-pin-low {
+  --pin: #38bdf8;
+  --ring: rgba(56, 189, 248, 0.2);
+}
+
+.cl-pin-resolved {
+  --pin: #34d399;
+  --ring: rgba(52, 211, 153, 0.2);
+}
+
+.cl-pin-draft {
+  --pin: #22d3ee;
+  --ring: rgba(34, 211, 238, 0.3);
+  border-style: dashed;
+  animation: cl-pin-bob 1.6s ease-in-out infinite;
+}
+
+@keyframes cl-pin-pulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+@keyframes cl-pin-bob {
+  0%,
+  100% {
+    transform: translateY(-2px);
+  }
+  50% {
+    transform: translateY(2px);
+  }
+}
+
+/* ---------- Misc ---------- */
+.scan-line {
+  animation: cl-scan 2.2s ease-in-out infinite;
+}
+
+@keyframes cl-scan {
+  0% {
+    top: -20%;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}

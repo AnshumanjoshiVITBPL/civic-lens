@@ -1,0 +1,108 @@
+{
+  "generated_at": "2026-11-28T21:14:29+00:00",
+  "split": "20% held-out validation split (seed 42)",
+  "images": 1896,
+  "device": "cpu",
+  "overall_accuracy": 97.57,
+  "top2_accuracy": 99.84,
+  "macro_f1": 95.04,
+  "weighted_f1": 97.55,
+  "per_class": {
+    "Broken Road Sign Issues": {
+      "precision": 100.0,
+      "recall": 96.38,
+      "f1": 98.16,
+      "support": 359
+    },
+    "Damaged Road issues": {
+      "precision": 91.67,
+      "recall": 88.97,
+      "f1": 90.3,
+      "support": 136
+    },
+    "Illegal Parking Issues": {
+      "precision": 100.0,
+      "recall": 76.19,
+      "f1": 86.49,
+      "support": 21
+    },
+    "Littering Garbage on Public Places Issues": {
+      "precision": 98.95,
+      "recall": 99.65,
+      "f1": 99.3,
+      "support": 284
+    },
+    "Pothole Issues": {
+      "precision": 97.77,
+      "recall": 98.36,
+      "f1": 98.07,
+      "support": 670
+    },
+    "Vandalism Issues": {
+      "precision": 96.15,
+      "recall": 99.77,
+      "f1": 97.93,
+      "support": 426
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "Broken Road Sign Issues",
+      "Damaged Road issues",
+      "Illegal Parking Issues",
+      "Littering Garbage on Public Places Issues",
+      "Pothole Issues",
+      "Vandalism Issues"
+    ],
+    "rows_true_columns_predicted": [
+      [
+        346,
+        0,
+        0,
+        0,
+        0,
+        13
+      ],
+      [
+        0,
+        121,
+        0,
+        0,
+        15,
+        0
+      ],
+      [
+        0,
+        2,
+        16,
+        2,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        283,
+        0,
+        1
+      ],
+      [
+        0,
+        9,
+        0,
+        0,
+        659,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        425
+      ]
+    ]
+  }
+}
