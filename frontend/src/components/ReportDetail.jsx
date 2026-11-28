@@ -11,6 +11,7 @@ import {
   Loader2,
   MapPin,
   Radio,
+  Share2,
 } from "lucide-react";
 import { SeverityBadge, StatusBadge } from "./Badges";
 import {
@@ -25,6 +26,13 @@ const STATUS_ICONS = {
   "In Progress": Gauge,
   Resolved: Check,
 };
+
+function shareUrl(report) {
+  const coords = `${Number(report.latitude).toFixed(5)}, ${Number(report.longitude).toFixed(5)}`;
+  const link = `${window.location.origin}${window.location.pathname}?report=${report.id}`;
+  const text = `Report #${report.id}: ${report.category} (${report.severity} severity) at ${coords}, routed to ${report.department}. Filed via CIVIC LENS.`;
+  return `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(link)}`;
+}
 
 export default function ReportDetail({
   report,
@@ -192,7 +200,18 @@ export default function ReportDetail({
           </div>
 
           <div className="rounded-xl border border-white/[0.05] bg-white/[0.02] p-3">
-            <p className="label-mono">Formal complaint</p>
+            <div className="flex items-center justify-between gap-2">
+              <p className="label-mono">Formal complaint</p>
+              <a
+                href={shareUrl(report)}
+                target="_blank"
+                rel="noreferrer"
+                className="focus-ring inline-flex shrink-0 items-center gap-1 rounded-md border border-white/10 px-1.5 py-1 font-mono text-[8px] uppercase tracking-[0.1em] text-slate-400 transition hover:border-cyan-400/40 hover:text-cyan-200"
+              >
+                <Share2 className="h-2.5 w-2.5" />
+                Share on X
+              </a>
+            </div>
             <p className="mt-1.5 whitespace-pre-line text-[11px] leading-relaxed text-slate-400">
               {report.description}
             </p>

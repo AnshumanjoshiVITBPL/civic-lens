@@ -18,7 +18,10 @@ export default function App() {
   const [error, setError] = useState("");
   const [online, setOnline] = useState(true);
   const [filter, setFilter] = useState(ALL_CATEGORIES);
-  const [selectedId, setSelectedId] = useState(null);
+  const [selectedId, setSelectedId] = useState(() => {
+    const raw = new URLSearchParams(window.location.search).get("report");
+    return raw && /^\d+$/.test(raw) ? Number(raw) : null;
+  });
   const [updatingId, setUpdatingId] = useState(null);
 
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -65,6 +68,13 @@ export default function App() {
     const timer = setInterval(() => loadData({ silent: true }), 30000);
     return () => clearInterval(timer);
   }, [loadData]);
+
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (selectedId == null) url.searchParams.delete("report");
+    else url.searchParams.set("report", String(selectedId));
+    window.history.replaceState(null, "", url);
+  }, [selectedId]);
 
   const refresh = useCallback(async () => {
     setRefreshing(true);
